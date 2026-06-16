@@ -67,6 +67,7 @@ data class Post (
     val comments: Comments? = Comments(),
     val likes: Likes,
     val attachments: Array<Attachment> = emptyArray()
+
 )
 
 data class Comments (

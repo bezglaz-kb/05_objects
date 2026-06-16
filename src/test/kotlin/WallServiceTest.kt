@@ -9,6 +9,7 @@ class WallServiceTest {
     }
 
     @Test
+
     fun addPostWithAttachnents() {
         val attachmentsArray = arrayOf(
             AudioAttachment (Audio(1,2,"Prodigy","Firestarter",300)),
