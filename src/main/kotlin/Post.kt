@@ -1,3 +1,60 @@
+//  !!!!!!!!! ИНТЕРФЕЙС СО ВЛОЖЕНИНИЯМИ !!!!!!!!!!
+interface Attachment {
+    val type: String
+}
+// АУДИО ВЛОЖЕНИЯ
+data class Audio (
+    val id: Int,
+    val ownerId: Int,
+    val artist: String,
+    val title: String,
+    val duration: Int
+)
+data class AudioAttachment(val audio: Audio) : Attachment {
+    override val type: String = "audio"
+}
+// ВИДЕО ВЛОЖЕНИЯ
+data class Video (
+    val id: Int,
+    val ownerId: Int,
+    val title: String,
+    val description: String,
+    val duration: Int
+)
+data class VideoAttachment(val video: Video) : Attachment {
+    override val type: String = "video"
+}
+// ФАЙЛ ВО ВЛОЖЕНИЯХ
+data class File (
+    val id: Int,
+    val ownerId: Int,
+    val title: String,
+    val size: Int,
+    val ext: String // Расширение файла
+)
+data class FileAttachment(val file: File) : Attachment {
+    override val type: String = "file"
+}
+// ГЕОМЕТКА ВО ВЛОЖЕНИЯХ
+data class Geo (
+    val type: String, //Тип места
+    val latitude: Int,
+    val longitude: Int
+)
+data class GeoAttachment(val geo: Geo) : Attachment {
+    override val type: String = "geo"
+}
+// СТИКЕР ВО ВЛОЖЕНИЯХ
+data class Sticker (
+    val productId: Int,//Идентификатор набора
+    val stickerId: Int,
+    val animationUrl: String,
+    val isAllowed: Boolean
+)
+data class StickerAttachment(val sticker: Sticker) : Attachment {
+    override val type: String = "sticker"
+}
+
 data class Post (
     val id: Int,
     val ownerId: Int,
@@ -7,8 +64,10 @@ data class Post (
     val canDelete: Boolean = true,
     val canEdit: Boolean = true,
     val isPinned: Boolean = false,
-    val comments: Comments? = Comments (),
-    val likes: Likes
+    val comments: Comments? = Comments(),
+    val likes: Likes,
+    val attachments: Array<Attachment> = emptyArray()
+
 )
 
 data class Comments (
@@ -43,7 +102,8 @@ object WallService {
                     likes = post.likes,
                     canDelete = post.canDelete,
                     canEdit = post.canEdit,
-                    isPinned = post.isPinned
+                    isPinned = post.isPinned,
+                    attachments = post.attachments
                 )
                 return true
             }
