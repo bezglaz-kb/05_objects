@@ -7,7 +7,7 @@ data class Post (
     val canDelete: Boolean = true,
     val canEdit: Boolean = true,
     val isPinned: Boolean = false,
-    val comments: Comments,
+    val comments: Comments? = Comments (),
     val likes: Likes
 )
 
