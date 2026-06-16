@@ -8,6 +8,7 @@ class WallServiceTest {
         WallService.clear()
     }
 
+    
     @Test
     fun addPostNullComment() {
         val post1 = Post(
