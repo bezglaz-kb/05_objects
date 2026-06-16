@@ -8,6 +8,7 @@ class WallServiceTest {
         WallService.clear()
     }
 
+    
     @Test
     fun addPost() {
         val post1 = Post(
