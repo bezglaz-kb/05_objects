@@ -8,7 +8,49 @@ class WallServiceTest {
         WallService.clear()
     }
 
-    
+    @Test
+    fun addPostWithAttachnents() {
+        val attachmentsArray = arrayOf(
+            AudioAttachment (Audio(1,2,"Prodigy","Firestarter",300)),
+            StickerAttachment (Sticker(1,2,"url",true))
+        )
+        val post = Post(
+            0,1,2,22,"Post with audio & sticker", likes = Likes(), attachments = attachmentsArray
+        )
+        val result = WallService.add(post)
+        assertEquals(2,result.attachments.size)
+        assertEquals("audio",result.attachments[0].type)
+        assertEquals("sticker",result.attachments[1].type)
+    }
+
+    @Test
+    fun addPostNullComment() {
+        val post1 = Post(
+            id = 0,
+            ownerId = 1,
+            fromId = 1,
+            date = 20260608,
+            text = "Today",
+            comments = null,
+            likes = Likes()
+        )
+
+        val createdPost = WallService.add(post1)
+        assertNotEquals(0, createdPost.id)
+    }
+
+    @Test
+    fun updatePostNullComment() {
+        val originalPost = WallService.add(
+            Post(0,1,1,16,"Текст поста", likes = Likes())
+        )
+        assertNotNull(originalPost.comments)
+
+        val updatePost = originalPost.copy(text = "Новый текст поста", comments = null)
+        val isUpdated = WallService.update(updatePost)
+        assertTrue(isUpdated)
+    }
+
     @Test
     fun addPost() {
         val post1 = Post(
