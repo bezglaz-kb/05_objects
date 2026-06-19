@@ -9,6 +9,28 @@ class WallServiceTest {
     }
 
     @Test
+    fun createCommentTrue() {
+        val post1 = Post(
+            id = 0,
+            ownerId = 1,
+            fromId = 2,
+            date = 20260608,
+            text = "createCommentTrue",
+            likes = Likes()
+        )
+        val addedPost = WallService.add(post1)
+        val comment = Comment(1,2,20260609,"AFFTOR JJOT")
+        val result = WallService.createComment(addedPost.id,comment)
+        assertEquals(comment,result)
+    }
+
+    @Test(expected = PostNotFoundException::class)
+    fun createCommentFalse() {
+        val comment = Comment(1,2,20260609,"AFFTOR NE JJOT")
+        val result = WallService.createComment(99,comment)
+    }
+
+    @Test
     fun addPostWithAttachnents() {
         val attachmentsArray = arrayOf(
             AudioAttachment (Audio(1,2,"Prodigy","Firestarter",300)),

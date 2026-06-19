@@ -79,9 +79,20 @@ data class Likes (
     val canLike: Boolean = true
 )
 
+data class Comment (
+    val id: Int,
+    val fromId: Int,
+    val date: Int,
+    val text: String
+)
+
+class PostNotFoundException (message: String) : RuntimeException (message)
+
+// !!!!!!!!!!!!!! WALLSERVICE !!!!!!!!!!!!!!
 object WallService {
     private var posts = emptyArray<Post>()
     private var postId: Int = 0
+    private var comments = emptyArray<Comment>()
 
     fun add(post: Post): Post {
         postId ++
@@ -113,5 +124,13 @@ object WallService {
     fun clear() {
         posts = emptyArray()
         postId = 0
+    }
+
+    fun createComment(postId: Int, comment: Comment): Comment {
+        if (posts.any {it.id == postId}) {
+            comments += comment
+            return comment
+        }
+        throw PostNotFoundException("Post with id${postId} not found")
     }
 }
